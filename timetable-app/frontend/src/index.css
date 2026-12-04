@@ -3,8 +3,38 @@
 @tailwind utilities;
 
 @layer base {
-  html {
+  /* TIME-30: theme tokens (RGB channels so Tailwind opacity modifiers keep working).
+     Dark is the default (the pre-existing look); [data-theme="light"] inverts the scale. */
+  :root,
+  [data-theme='dark'] {
     color-scheme: dark;
+    --ink: 255 255 255;
+    --slate-50: 246 243 236;
+    --slate-100: 239 232 221;
+    --slate-200: 216 208 192;
+    --slate-300: 191 182 163;
+    --slate-400: 163 155 137;
+    --slate-500: 140 133 117;
+    --slate-600: 107 100 86;
+    --slate-700: 74 85 96;
+    --slate-800: 60 69 80;
+    --slate-900: 48 56 65;
+    --slate-950: 28 33 39;
+  }
+  [data-theme='light'] {
+    color-scheme: light;
+    --ink: 48 56 65;
+    --slate-50: 28 33 39;
+    --slate-100: 48 56 65;
+    --slate-200: 60 69 80;
+    --slate-300: 74 85 96;
+    --slate-400: 95 89 76;
+    --slate-500: 107 100 86;
+    --slate-600: 140 133 117;
+    --slate-700: 216 208 192;
+    --slate-800: 228 221 207;
+    --slate-900: 239 232 221;
+    --slate-950: 246 243 236;
   }
   body {
     @apply min-h-screen bg-slate-950 text-slate-100 antialiased;

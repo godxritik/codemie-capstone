@@ -29,7 +29,7 @@ export default function TaskRow({ task, index, categories, error, onChange, onRe
         value={task.priority}
         onChange={(e) => onChange(index, { priority: e.target.value })}
         aria-label={`Task ${index + 1} priority`}
-        className={`${cellClass(false)} [color-scheme:dark]`}
+        className={`${cellClass(false)}`}
       >
         <option value={1}>High</option>
         <option value={2}>Medium</option>
@@ -39,7 +39,7 @@ export default function TaskRow({ task, index, categories, error, onChange, onRe
         value={task.category}
         onChange={(e) => onChange(index, { category: e.target.value })}
         aria-label={`Task ${index + 1} category`}
-        className={`${cellClass(false)} [color-scheme:dark]`}
+        className={`${cellClass(false)}`}
       >
         {categories.map((c) => (
           <option key={c} value={c}>{categoryMeta(c).label}</option>
@@ -60,6 +60,6 @@ export default function TaskRow({ task, index, categories, error, onChange, onRe
 }
 
 function cellClass(invalid) {
-  return `rounded-lg border bg-white/5 px-2 py-1.5 text-sm text-slate-100 outline-none transition-colors
-    focus-visible:ring-2 focus-visible:ring-brand-400 ${invalid ? 'border-rose-400/60' : 'border-white/10'}`;
+  return `rounded-lg border bg-ink/5 px-2 py-1.5 text-sm text-slate-100 outline-none transition-colors
+    focus-visible:ring-2 focus-visible:ring-brand-400 ${invalid ? 'border-rose-400/60' : 'border-ink/10'}`;
 }

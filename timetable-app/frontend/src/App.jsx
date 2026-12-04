@@ -11,6 +11,7 @@ import GeneratorPanel from './components/GeneratorPanel.jsx';
 import WeekView from './components/WeekView.jsx';
 import CategorySummary from './components/CategorySummary.jsx';
 import CursorGlow from './components/CursorGlow.jsx';
+import ThemeToggle from './components/ThemeToggle.jsx';
 
 export default function App() {
   const [date, setDate] = useState(() => toISODate(new Date()));
@@ -90,11 +91,12 @@ export default function App() {
         <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand-300/80">Day Planner</p>
-            <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">My Day Timetable</h1>
+            <h1 className="mt-1 text-2xl font-bold text-slate-50 sm:text-3xl">My Day Timetable</h1>
           </div>
           <div className="flex flex-wrap items-center gap-2 no-print">
             <DateNav date={date} onChange={goToDate} />
             <ViewTabs view={view} setView={setView} />
+            <ThemeToggle />
           </div>
         </header>
 
@@ -147,7 +149,7 @@ function DateNav({ date, onChange }) {
         value={date}
         onChange={(e) => onChange(e.target.value)}
         aria-label="Selected date"
-        className="rounded-lg bg-transparent px-2 py-1.5 text-sm text-slate-100 outline-none [color-scheme:dark]"
+        className="rounded-lg bg-transparent px-2 py-1.5 text-sm text-slate-100 outline-none"
       />
       <Button variant="subtle" className="px-2" aria-label="Next day" onClick={() => onChange(addDays(date, 1))}>
         <ChevronRight size={18} />
@@ -174,7 +176,7 @@ function ViewTabs({ view, setView }) {
           aria-pressed={view === id}
           className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150
             hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400
-            ${view === id ? 'bg-brand-500 text-white shadow-md shadow-brand-500/30' : 'text-slate-300 hover:bg-white/10'}`}
+            ${view === id ? 'bg-brand-500 text-white shadow-md shadow-brand-500/30' : 'text-slate-300 hover:bg-ink/10'}`}
         >
           <Icon size={15} /> {label}
         </button>

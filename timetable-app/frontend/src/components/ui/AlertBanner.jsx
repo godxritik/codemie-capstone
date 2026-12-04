@@ -26,7 +26,7 @@ export default function AlertBanner({ notice, onDismiss }) {
         {animated && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer-sweep motion-reduce:hidden"
+            className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-transparent via-ink/10 to-transparent animate-shimmer-sweep motion-reduce:hidden"
           />
         )}
         <Icon size={18} aria-hidden="true" className={animated ? ICON_CONGRATS : ICON_BASE} />
@@ -35,7 +35,7 @@ export default function AlertBanner({ notice, onDismiss }) {
           type="button"
           aria-label="Dismiss message"
           onClick={onDismiss}
-          className={`rounded-md p-1 transition-colors hover:bg-white/10${isCongrats ? ' relative' : ''}`}
+          className={`rounded-md p-1 transition-colors hover:bg-ink/10${isCongrats ? ' relative' : ''}`}
         >
           <X size={16} />
         </button>

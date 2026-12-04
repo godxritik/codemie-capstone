@@ -123,7 +123,7 @@ export default function GeneratorPanel({ date, categories, templates, entries, b
     <GlassCard className="p-5 no-print">
       <ConfirmDialog open={!!confirm} {...confirm} onCancel={() => setConfirm(null)} />
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-base font-semibold text-white">Generate timetable</h2>
+        <h2 className="text-base font-semibold text-slate-50">Generate timetable</h2>
         <Wand2 size={18} className="text-brand-300" />
       </div>
       <p className="mb-4 text-xs text-slate-400">List your tasks; they are scheduled by priority, with breaks in between.</p>
@@ -131,7 +131,7 @@ export default function GeneratorPanel({ date, categories, templates, entries, b
       {templates.length > 0 && (
         <div className="mb-4 flex flex-wrap gap-2">
           {templates.map((t) => (
-            <span key={t.id} className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 py-1 pl-3 pr-1 text-xs text-slate-200">
+            <span key={t.id} className="flex items-center gap-1 rounded-full border border-ink/10 bg-ink/5 py-1 pl-3 pr-1 text-xs text-slate-200">
               {t.name}
               <button type="button" onClick={() => loadTemplate(t)} aria-label={`Load template ${t.name}`} className="ml-1 rounded-full p-1 transition-all hover:scale-110 hover:bg-brand-500/30">
                 <FolderOpen size={12} />
@@ -169,7 +169,7 @@ export default function GeneratorPanel({ date, categories, templates, entries, b
               value={start}
               onChange={(e) => setStart(e.target.value)}
               required
-              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-brand-400"
+              className="rounded-lg border border-ink/10 bg-ink/5 px-3 py-2 text-sm text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
             />
           </label>
           <label className="flex flex-col gap-1 text-xs font-medium text-slate-400">
@@ -181,7 +181,7 @@ export default function GeneratorPanel({ date, categories, templates, entries, b
               min={0}
               max={120}
               required
-              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+              className="rounded-lg border border-ink/10 bg-ink/5 px-3 py-2 text-sm text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
             />
           </label>
         </div>
@@ -209,14 +209,14 @@ export default function GeneratorPanel({ date, categories, templates, entries, b
           Replace existing entries for this day
         </label>
 
-        <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
+        <div className="flex flex-wrap items-center gap-2 border-t border-ink/10 pt-3">
           <input
             value={templateName}
             onChange={(e) => setTemplateName(e.target.value)}
             placeholder="Template name"
             maxLength={50}
             aria-label="Template name"
-            className="min-w-0 flex-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+            className="min-w-0 flex-1 rounded-lg border border-ink/10 bg-ink/5 px-3 py-2 text-sm text-slate-100 outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
           />
           <Button type="button" variant="ghost" onClick={() => handleSaveTemplate(false)} disabled={!templateName.trim()}>
             <Save size={15} /> Save as template

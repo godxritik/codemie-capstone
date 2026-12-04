@@ -82,7 +82,7 @@ export default function EntryItem({
 
   if (editing) {
     return (
-      <li className="rounded-xl border border-brand-400/30 bg-white/[0.08] p-4 shadow-lg shadow-black/20 animate-fade-in">
+      <li className="rounded-xl border border-brand-400/30 bg-ink/[0.08] p-4 shadow-lg shadow-black/20 animate-fade-in">
         <form onSubmit={handleSave} onKeyDown={handleKeyDown} className="flex flex-col gap-3">
           {error && (
             <p role="alert" className="rounded-lg border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">
@@ -109,7 +109,7 @@ export default function EntryItem({
                 value={form.start}
                 onChange={(e) => setForm((f) => ({ ...f, start: e.target.value }))}
                 aria-invalid={error?.field === 'start'}
-                className={`${fieldClass(error?.field === 'start')} [color-scheme:dark]`}
+                className={`${fieldClass(error?.field === 'start')}`}
               />
             </label>
             <label className="flex flex-col gap-1 text-xs font-medium text-slate-400">
@@ -128,7 +128,7 @@ export default function EntryItem({
             <select
               value={form.category}
               onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
-              className={`${fieldClass(false)} [color-scheme:dark]`}
+              className={`${fieldClass(false)}`}
             >
               {categories.map((c) => (
                 <option key={c} value={c}>{categoryMeta(c).label}</option>
@@ -146,15 +146,15 @@ export default function EntryItem({
 
   return (
     <li
-      className={`flex flex-wrap items-center gap-3 rounded-xl border border-white/5 bg-white/[0.03] p-3
-        transition-all duration-150 hover:bg-white/[0.07] ${entry.done ? 'opacity-60' : ''}`}
+      className={`flex flex-wrap items-center gap-3 rounded-xl border border-ink/5 bg-ink/[0.03] p-3
+        transition-all duration-150 hover:bg-ink/[0.07] ${entry.done ? 'opacity-60' : ''}`}
     >
       <input
         type="checkbox"
         checked={entry.done}
         onChange={(e) => handleToggleDone(e.target.checked)}
         aria-label={`Mark "${entry.title}" done`}
-        className="h-5 w-5 shrink-0 rounded-md border-white/20 bg-white/5 accent-brand-500 focus-visible:ring-2 focus-visible:ring-brand-400"
+        className="h-5 w-5 shrink-0 rounded-md border-ink/20 bg-ink/5 accent-brand-500 focus-visible:ring-2 focus-visible:ring-brand-400"
       />
       <span className="w-24 shrink-0 font-mono text-sm text-slate-400">{entry.start}–{entry.end}</span>
       <span className={`min-w-0 flex-1 truncate text-sm font-medium text-slate-100 ${entry.done ? 'line-through' : ''}`}>
@@ -172,7 +172,7 @@ export default function EntryItem({
 }
 
 function fieldClass(invalid) {
-  return `rounded-lg border bg-white/5 px-3 py-2 text-sm text-slate-100 outline-none transition-colors
+  return `rounded-lg border bg-ink/5 px-3 py-2 text-sm text-slate-100 outline-none transition-colors
     focus-visible:ring-2 focus-visible:ring-brand-400
-    ${invalid ? 'border-rose-400/60' : 'border-white/10'}`;
+    ${invalid ? 'border-rose-400/60' : 'border-ink/10'}`;
 }

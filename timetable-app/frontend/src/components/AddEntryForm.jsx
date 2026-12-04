@@ -25,7 +25,7 @@ export default function AddEntryForm({ date, categories, busy, run, refresh }) {
 
   return (
     <GlassCard className="p-5">
-      <h2 className="mb-3 text-base font-semibold text-white">Add entry</h2>
+      <h2 className="mb-3 text-base font-semibold text-slate-50">Add entry</h2>
       {error && (
         <p role="alert" className="mb-3 rounded-lg border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-sm text-rose-200">
           {error.message}
@@ -52,7 +52,7 @@ export default function AddEntryForm({ date, categories, busy, run, refresh }) {
               onChange={(e) => setForm((f) => ({ ...f, start: e.target.value }))}
               required
               aria-invalid={error?.field === 'start'}
-              className={`${inputClass(error?.field === 'start')} [color-scheme:dark]`}
+              className={`${inputClass(error?.field === 'start')}`}
             />
           </label>
           <label className="flex flex-col gap-1 text-xs font-medium text-slate-400">
@@ -63,7 +63,7 @@ export default function AddEntryForm({ date, categories, busy, run, refresh }) {
               onChange={(e) => setForm((f) => ({ ...f, end: e.target.value }))}
               required
               aria-invalid={error?.field === 'end'}
-              className={`${inputClass(error?.field === 'end')} [color-scheme:dark]`}
+              className={`${inputClass(error?.field === 'end')}`}
             />
           </label>
         </div>
@@ -72,7 +72,7 @@ export default function AddEntryForm({ date, categories, busy, run, refresh }) {
           <select
             value={form.category}
             onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
-            className={`${inputClass(false)} [color-scheme:dark]`}
+            className={`${inputClass(false)}`}
           >
             {categories.map((c) => (
               <option key={c} value={c}>{categoryMeta(c).label}</option>
@@ -88,7 +88,7 @@ export default function AddEntryForm({ date, categories, busy, run, refresh }) {
 }
 
 function inputClass(invalid) {
-  return `rounded-lg border bg-white/5 px-3 py-2 text-sm text-slate-100 outline-none transition-colors
+  return `rounded-lg border bg-ink/5 px-3 py-2 text-sm text-slate-100 outline-none transition-colors
     focus-visible:ring-2 focus-visible:ring-brand-400
-    ${invalid ? 'border-rose-400/60' : 'border-white/10'}`;
+    ${invalid ? 'border-rose-400/60' : 'border-ink/10'}`;
 }

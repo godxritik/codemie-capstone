@@ -23,19 +23,11 @@ export default {
           800: '#3a5a60',
           900: '#2a4347',
         },
-        slate: {
-          50: '#f6f3ec',
-          100: '#EFE8DD',
-          200: '#d8d0c0',
-          300: '#bfb6a3',
-          400: '#a39b89',
-          500: '#8c8575',
-          600: '#6b6456',
-          700: '#4a5560',
-          800: '#3c4550',
-          900: '#303841',
-          950: '#1c2127',
-        },
+        // TIME-30: slate follows the active theme via CSS variables (see index.css).
+        slate: Object.fromEntries(
+          [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((n) => [n, `rgb(var(--slate-${n}) / <alpha-value>)`]),
+        ),
+        ink: 'rgb(var(--ink) / <alpha-value>)',
         rose: {
           200: '#ffd0ba',
           300: '#ffab85',

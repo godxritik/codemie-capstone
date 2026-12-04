@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 
 const TONES = {
-  ghost: 'bg-white/5 hover:bg-white/15 text-slate-200',
+  ghost: 'bg-ink/5 hover:bg-ink/15 text-slate-200',
   danger: 'bg-rose-500/10 hover:bg-rose-500/80 text-rose-300 hover:text-white',
 };
 
