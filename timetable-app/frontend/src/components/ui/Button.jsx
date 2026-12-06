@@ -1,8 +1,8 @@
 const VARIANTS = {
   primary: 'bg-brand-500 hover:bg-brand-400 text-white shadow-lg shadow-brand-500/30',
-  ghost: 'bg-white/5 hover:bg-white/10 text-slate-100 border border-white/10',
+  ghost: 'bg-ink/5 hover:bg-ink/10 text-slate-100 border border-ink/10',
   danger: 'bg-rose-500/90 hover:bg-rose-400 text-white shadow-lg shadow-rose-500/20',
-  subtle: 'bg-transparent hover:bg-white/10 text-slate-300',
+  subtle: 'bg-transparent hover:bg-ink/10 text-slate-300',
 };
 
 export default function Button({ variant = 'primary', className = '', children, ...props }) {

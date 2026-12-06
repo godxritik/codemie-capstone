@@ -17,7 +17,7 @@ export default function ConfirmDialog({ open, title, message, confirmLabel = 'Co
         className="w-full max-w-sm p-6 animate-fade-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 id="confirm-dialog-title" className="text-lg font-semibold text-white">{title}</h2>
+        <h2 id="confirm-dialog-title" className="text-lg font-semibold text-slate-50">{title}</h2>
         <p className="mt-2 text-sm text-slate-300">{message}</p>
         <div className="mt-6 flex justify-end gap-3">
           <Button variant="ghost" onClick={onCancel}>Cancel</Button>

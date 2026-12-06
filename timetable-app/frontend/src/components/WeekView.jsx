@@ -23,7 +23,7 @@ export default function WeekView({ date, onSelectDate, notifyError }) {
   return (
     <GlassCard className="p-5 sm:p-6">
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-white">Week overview</h2>
+        <h2 className="text-lg font-semibold text-slate-50">Week overview</h2>
         <div className="flex items-center gap-1">
           <Button variant="ghost" className="px-2" aria-label="Previous week" onClick={() => shiftWeek(-1)}>
             <ChevronLeft size={16} />
@@ -44,14 +44,14 @@ export default function WeekView({ date, onSelectDate, notifyError }) {
               type="button"
               onClick={() => onSelectDate(d)}
               aria-pressed={isSelected}
-              className={`flex flex-col gap-1 rounded-xl border p-3 text-left transition-all duration-150 hover:scale-[1.03] hover:bg-white/10
+              className={`flex flex-col gap-1 rounded-xl border p-3 text-left transition-all duration-150 hover:scale-[1.03] hover:bg-ink/10
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400
-                ${isSelected ? 'border-brand-400/60 bg-brand-500/15' : 'border-white/10 bg-white/[0.03]'}`}
+                ${isSelected ? 'border-brand-400/60 bg-brand-500/15' : 'border-ink/10 bg-ink/[0.03]'}`}
             >
               <span className="text-xs font-medium text-slate-400">
                 {formatDayLabel(d)} {isToday && <span className="text-brand-300">· Today</span>}
               </span>
-              <span className="text-lg font-semibold text-white">{info.count}</span>
+              <span className="text-lg font-semibold text-slate-50">{info.count}</span>
               <span className="text-xs text-slate-400">{info.count === 1 ? 'entry' : 'entries'} · {formatDuration(info.minutes)}</span>
               <span className="text-xs text-slate-500">{info.done}/{info.count} done</span>
             </button>
